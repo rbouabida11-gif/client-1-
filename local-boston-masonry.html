@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Boston Masonry & Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --stone: #1a1814;
+    --stone-mid: #2c2820;
+    --stone-light: #3d3830;
+    --parchment: #f2ede6;
+    --parchment-dim: #e4ddd3;
+    --gold: #b8965a;
+    --gold-bright: #d4aa6a;
+    --gold-dim: #8a6e3f;
+    --text-light: #f2ede6;
+    --text-muted: #9a9086;
+    --text-dim: #c8bfb0;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Barlow', sans-serif;
+    --condensed: 'Barlow Condensed', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--stone);
+    color: var(--text-light);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(26,24,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,150,90,0.15);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--text-dim); font-weight: 300; font-size: 0.85rem; display: block; letter-spacing: 0.18em; font-family: var(--condensed); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--condensed);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-family: var(--condensed);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    background: var(--gold);
+    border: none;
+    padding: 0.65rem 1.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-bright); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 3rem 6rem;
+    position: relative;
+    overflow: hidden;
+    background: 
+      linear-gradient(to bottom, rgba(26,24,20,0.3) 0%, rgba(26,24,20,0.0) 30%, rgba(26,24,20,0.7) 70%, rgba(26,24,20,1) 100%),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.012) 0px,
+        rgba(255,255,255,0.012) 1px,
+        transparent 1px,
+        transparent 12px
+      ),
+      linear-gradient(135deg, #0e0c0a 0%, #1f1c17 40%, #2a2520 60%, #16140f 100%);
+  }
+
+  /* Stone texture overlays */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 60%, rgba(184,150,90,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,150,90,0.04) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--condensed);
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--condensed);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    background: var(--gold);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--gold-bright); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-block;
+    font-family: var(--condensed);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border: 1px solid rgba(184,150,90,0.3);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-badge {
+    position: absolute; right: 3rem; bottom: 6rem;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+  .hero-badge-inner {
+    width: 110px; height: 110px;
+    border: 1px solid rgba(184,150,90,0.35);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .hero-badge-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-badge-text {
+    font-family: var(--condensed);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid rgba(184,150,90,0.2);
+    border-bottom: 1px solid rgba(184,150,90,0.2);
+    background: var(--stone-mid);
+    overflow: hidden;
+    padding: 0.9rem 0;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 0;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--condensed);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 2.5rem;
+  }
+  .marquee-dot {
+    color: var(--gold);
+    font-size: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-family: var(--condensed);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(184,150,90,0.2); max-width: 60px; }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--stone-mid); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .about-text { color: var(--text-dim); font-size: 1.05rem; line-height: 1.85; }
+  .about-text p + p { margin-top: 1.25rem; }
+  .about-text strong { color: var(--parchment); font-weight: 400; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .stat-card {
+    border: 1px solid rgba(184,150,90,0.2);
+    padding: 1.5rem;
+    background: rgba(26,24,20,0.5);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-family: var(--condensed);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Vertical gold line */
+  .about-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-card-stack { position: relative; width: 100%; max-width: 380px; }
+  .about-card-back {
+    position: absolute;
+    top: -16px; right: -16px;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(184,150,90,0.2);
+    background: var(--stone-light);
+  }
+  .about-card-front {
+    position: relative;
+    background: var(--stone-light);
+    border: 1px solid rgba(184,150,90,0.3);
+    padding: 3rem 2.5rem;
+  }
+  .quote-mark {
+    font-family: var(--serif);
+    font-size: 6rem;
+    line-height: 0.5;
+    color: var(--gold);
+    opacity: 0.3;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .quote-text {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--parchment-dim);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .quote-source {
+    font-family: var(--condensed);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .quote-source span { color: var(--gold); }
+
+  /* ── SERVICES ── */
+  .services { background: var(--stone); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(184,150,90,0.15);
+    margin-top: 4rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .service-card {
+    background: var(--stone);
+    padding: 3rem 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--stone-mid); }
+  .service-icon {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+    transition: width 0.3s;
+  }
+  .service-card:hover .service-icon { width: 72px; }
+  .service-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    color: var(--parchment);
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: var(--condensed);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 1px solid rgba(184,150,90,0.2);
+    padding: 0.3rem 0.75rem;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--stone-mid); }
+  .process-inner { max-width: 900px; margin: 4rem auto 0; }
+  .process-step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(184,150,90,0.1);
+    align-items: start;
+  }
+  .process-step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(184,150,90,0.25);
+    line-height: 1;
+    text-align: right;
+  }
+  .step-content {}
+  .step-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--stone); }
+  .reviews-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4rem; }
+  .reviews-stars {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .star-group { display: flex; gap: 4px; }
+  .star { color: var(--gold); font-size: 1.1rem; }
+  .rating-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .rating-count {
+    font-family: var(--condensed);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(184,150,90,0.1);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: var(--stone);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .review-card:hover { background: var(--stone-mid); }
+  .review-stars { display: flex; gap: 3px; margin-bottom: 1.25rem; }
+  .review-text {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .review-author {
+    font-family: var(--condensed);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .review-author span { color: var(--gold-dim); }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    padding: 7rem 3rem;
+    background: 
+      linear-gradient(135deg, rgba(184,150,90,0.08) 0%, transparent 50%),
+      var(--stone-light);
+    border-top: 1px solid rgba(184,150,90,0.2);
+    border-bottom: 1px solid rgba(184,150,90,0.2);
+    text-align: center;
+  }
+  .cta-band .section-label { justify-content: center; }
+  .cta-band .section-label::after { display: none; }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--stone); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 6rem;
+    max-width: 1000px;
+    margin: 4rem auto 0;
+    align-items: start;
+  }
+  .contact-info {}
+  .contact-info-item { margin-bottom: 2.5rem; }
+  .contact-info-label {
+    font-family: var(--condensed);
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .contact-info-val {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--parchment);
+  }
+  .contact-form {}
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block;
+    font-family: var(--condensed);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--stone-mid);
+    border: 1px solid rgba(184,150,90,0.2);
+    color: var(--text-light);
+    padding: 0.85rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--stone-mid); }
+  .form-submit {
+    width: 100%;
+    font-family: var(--condensed);
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    background: var(--gold);
+    border: none;
+    padding: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold-bright); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--stone-mid);
+    border-top: 1px solid rgba(184,150,90,0.15);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .footer-logo span {
+    display: block;
+    font-family: var(--condensed);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-family: var(--condensed);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-family: var(--condensed);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Intersection observer fade-in */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem 5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-badge { display: none; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { gap: 0; }
+    .cta-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Local Boston Masonry
+    <span>& Construction</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">Boston's Trusted Masonry Craftsmen</p>
+    <h1 class="hero-title">Built to<br><em>Outlast</em><br>Generations.</h1>
+    <p class="hero-sub">Chimney repair, foundation work, brick pointing, and custom masonry — delivered with honesty, precision, and a commitment to your satisfaction.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="hero-badge-inner">
+      <span class="hero-badge-num">4.8</span>
+      <span class="hero-badge-text">Star<br>Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Chimney Repair <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Foundation Sealing <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Brick Pointing <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Chimney Rebuilds <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Granite Work <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Driveway Resealing <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Emergency Response <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Greater Boston Area <span class="marquee-dot">◆</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Chimney Repair <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Foundation Sealing <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Brick Pointing <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Chimney Rebuilds <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Granite Work <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Driveway Resealing <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Emergency Response <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Greater Boston Area <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label reveal">Who We Are</p>
+      <h2 class="section-title reveal">Honest Craft.<br><em>Fair Prices.</em></h2>
+      <div class="about-text reveal">
+        <p>Local Boston Masonry and Construction is a small, owner-operated crew that treats every job — whether a single chimney or a full foundation — as if it were our own home. Led by Terry, we've built our reputation one satisfied customer at a time.</p>
+        <p>We show up <strong>on time, every day</strong>. We give you a price and stick to it. And when the job is done, we leave your property cleaner than we found it. No surprises. No shortcuts.</p>
+        <p>From emergency chimney stabilization to precision granite platform installs, our crew brings <strong>decades of hands-on experience</strong> and the kind of straight-forward, personal service that's rare to find today.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Verified Reviews</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-num">24hr</div>
+          <div class="stat-label">Quote Response</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-4">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Job Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-card-stack reveal">
+        <div class="about-card-back"></div>
+        <div class="about-card-front">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Terry and his crew were a pleasure to work with. Personable, reasonable, dependable — and they do excellent, high quality work.</p>
+          <p class="quote-source">— Ward Bakke · <span>Verified Google Review</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label reveal">What We Build</p>
+    <h2 class="section-title reveal">Our <em>Services</em></h2>
+    <p class="reveal" style="color:var(--text-muted); max-width:520px; font-size:0.95rem; margin-bottom:0;">From urgent repairs to long-planned improvements, our crew handles every scope with the same care and professionalism.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"></div>
+      <h3 class="service-title">Chimney Repair & Rebuild</h3>
+      <p class="service-desc">Cracked crowns, damaged flashing, full chimney collapses — we've seen it all. We respond fast, assess honestly, and restore your chimney to safe working condition.</p>
+      <span class="service-tag">Emergency Available</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"></div>
+      <h3 class="service-title">Foundation & Waterproofing</h3>
+      <p class="service-desc">Basement leaks and foundation cracks demand immediate attention. We reseal foundations and waterproof basements to protect your home's most critical structure.</p>
+      <span class="service-tag">Leak Diagnosis Included</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"></div>
+      <h3 class="service-title">Brick Pointing & Repointing</h3>
+      <p class="service-desc">Deteriorating mortar joints are a slow danger. Our precision repointing work restores structural integrity while making your brickwork look brand new.</p>
+      <span class="service-tag">Historic Home Specialists</span>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon"></div>
+      <h3 class="service-title">Steps, Patios & Granite</h3>
+      <p class="service-desc">Upgrade aging brick steps to sleek granite platforms, or build the patio your property deserves. Custom stonework that adds lasting value and curb appeal.</p>
+      <span class="service-tag">Custom Design</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"></div>
+      <h3 class="service-title">Walls & Structural Masonry</h3>
+      <p class="service-desc">Retaining walls, decorative garden walls, front facade repairs — all built to last. We handle complex scaffolding jobs and tight access on multi-story properties.</p>
+      <span class="service-tag">All Property Types</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"></div>
+      <h3 class="service-title">Driveways & Pavers</h3>
+      <p class="service-desc">Reseal existing paver driveways or install new ones. We restore the look and function of outdoor surfaces with quality materials and lasting craftsmanship.</p>
+      <span class="service-tag">Residential & Commercial</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div style="max-width:900px; margin:0 auto;">
+    <p class="section-label reveal">How It Works</p>
+    <h2 class="section-title reveal">Simple. <em>Transparent.</em><br>No Surprises.</h2>
+    <div class="process-inner">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3 class="step-title">Contact Us</h3>
+          <p class="step-desc">Reach out by phone or through our form. Describe what you need — or just share what you're worried about. We listen before we advise.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3 class="step-title">On-Site Assessment</h3>
+          <p class="step-desc">Terry or a senior crew member visits your property — often the same day or next day. We assess the scope, answer your questions, and explain your options clearly.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3 class="step-title">Fair, Fixed Quote</h3>
+          <p class="step-desc">You get a clear, itemized price. No hidden fees, no vague estimates. What we quote is what you pay. Period.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3 class="step-title">We Get to Work</h3>
+          <p class="step-desc">Our crew arrives on schedule, works every day until the job is done, and leaves your property clean. You'll hear from us throughout — never left wondering.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reviews-header">
+      <div>
+        <p class="section-label reveal">What Clients Say</p>
+        <h2 class="section-title reveal">Real <em>Reviews</em><br>From Real Homeowners</h2>
+      </div>
+      <div class="reviews-stars reveal">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.25rem;">
+            <div class="star-group">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <span class="rating-num">4.8</span>
+          </div>
+          <p class="rating-count">40+ Google Reviews · Boston, MA</p>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"They were amazingly fast to give an estimate and do the work. Our chimney needed rebuilding and they did a great job. Good at communicating, and cost less than the other company we contacted."</p>
+        <p class="review-author">Alexis R. · <span>Chimney Rebuild</span></p>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Terry is a really down to earth guy and fair with his pricing. His crew worked very hard, was there every day and on time. At the end my property was left clean. Highly recommend."</p>
+        <p class="review-author">Sean W. · <span>Basement Masonry</span></p>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Professional, on schedule and on budget. Very customer satisfaction oriented. Fair and reasonable price. We plan to use the services again."</p>
+        <p class="review-author">Paul C. · <span>General Masonry</span></p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We had quite an emergency when we found out that our chimney was severely damaged and in danger of crumbling. They immediately recognized the severity of the issue and worked quickly to resolve it."</p>
+        <p class="review-author">Daniel V. · <span>Emergency Chimney Repair</span></p>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"In both cases he was professional, extremely responsive, and knowledgeable. Whenever we had questions he would walk us through in detail his plan. A pleasure to work with."</p>
+        <p class="review-author">Annemarie G. · <span>Foundation & Chimney</span></p>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"They were thorough and ensured that all aspects of the job were done with care, even including the clean up. A tough job with a lot of scaffolding, but neither complained."</p>
+        <p class="review-author">Rose N. · <span>Exterior Masonry</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <p class="section-label" style="justify-content:center;">Ready to Start?</p>
+  <h2 class="cta-title">Your Project Deserves<br><em>Honest Craftsmanship.</em></h2>
+  <p class="cta-sub">Contact us today for a free, no-pressure quote. Most assessments happen within 24 hours.</p>
+  <div class="cta-actions">
+    <a href="#contact" class="btn-primary">Request a Free Quote</a>
+    <a href="tel:+16175550100" class="btn-ghost">Call Us Directly</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div style="max-width:1000px; margin:0 auto;">
+    <p class="section-label reveal">Get In Touch</p>
+    <h2 class="section-title reveal">Let's Talk About<br><em>Your Project</em></h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item reveal">
+          <p class="contact-info-label">Phone</p>
+          <p class="contact-info-val">(617) 555-0100</p>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-1">
+          <p class="contact-info-label">Email</p>
+          <p class="contact-info-val">info@localbostonmasonry.com</p>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-2">
+          <p class="contact-info-label">Service Area</p>
+          <p class="contact-info-val">Greater Boston, MA</p>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-3">
+          <p class="contact-info-label">Hours</p>
+          <p class="contact-info-val">Mon – Sat, 7am – 6pm</p>
+        </div>
+        <div class="reveal reveal-delay-4" style="margin-top:2.5rem; padding: 1.5rem; border: 1px solid rgba(184,150,90,0.2); background: rgba(184,150,90,0.04);">
+          <p style="font-family:var(--condensed); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Emergency Repairs</p>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.7;">Chimney collapse or urgent structural concerns? We respond same-day when possible. Call first.</p>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Terry">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(617) 555-0000">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="" disabled selected>Select a service...</option>
+            <option>Chimney Repair or Rebuild</option>
+            <option>Foundation Sealing / Waterproofing</option>
+            <option>Brick Pointing / Repointing</option>
+            <option>Steps, Patios & Granite Work</option>
+            <option>Walls & Structural Masonry</option>
+            <option>Driveways & Pavers</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Describe what you need, urgency, and any details that might help us prepare for the visit..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(event)">Request My Free Quote →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    Local Boston Masonry & Construction
+    <span>Serving Greater Boston · Est. in the Community</span>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">© 2025 Local Boston Masonry & Construction. All rights reserved.</p>
+</footer>
+
+<script>
+  // Intersection observer for reveal animations
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    const btn = e.target;
+    btn.textContent = 'Message Sent — We\'ll Be In Touch!';
+    btn.style.background = '#4a6741';
+    btn.style.color = '#c8e6c0';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Request My Free Quote →';
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.padding = '0.8rem 3rem';
+    } else {
+      nav.style.padding = '1.25rem 3rem';
+    }
+  });
+</script>
+</body>
+</html>
